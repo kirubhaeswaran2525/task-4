@@ -27,8 +27,13 @@ function showMessage() {
 }
 
 // =======================================
-// FETCH PRODUCTS FROM API
+// TASK 4 - PRODUCTS
 // =======================================
+
+let allProducts = [];
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+updateCartCount();
 
 async function fetchProducts() {
 
@@ -39,26 +44,11 @@ async function fetchProducts() {
 
         const response = await fetch("https://fakestoreapi.com/products");
 
-        const products = await response.json();
+        allProducts = await response.json();
 
         loader.style.display = "none";
 
-        container.innerHTML = "";
-
-        products.slice(0,8).forEach(product => {
-
-            container.innerHTML += `
-                <div class="product-card">
-                    <img src="${product.image}" alt="${product.title}">
-                    <h3>${product.title}</h3>
-                    <p class="price">₹${Math.round(product.price * 90)}</p>
-                    <button onclick="addCart('${product.title}')">
-                        Buy Now
-                    </button>
-                </div>
-            `;
-
-        });
+        displayProducts(allProducts);
 
     }
 
@@ -69,6 +59,177 @@ async function fetchProducts() {
         console.log(error);
 
     }
+
+}
+// =======================================
+// TASK 4 - SORTING
+// =======================================
+
+function sortProducts(){
+
+    let option = document.getElementById("sortOption").value;
+
+    let products = [...allProducts];
+
+    if(option === "low"){
+
+        products.sort((a,b)=>a.price-b.price);
+
+    }
+
+    else if(option === "high"){
+
+        products.sort((a,b)=>b.price-a.price);
+
+    }
+
+    else if(option === "rating"){
+
+        products.sort((a,b)=>b.rating.rate-a.rating.rate);
+
+    }
+
+    else if(option === "name"){
+
+        products.sort((a,b)=>a.title.localeCompare(b.title));
+
+    }
+
+    displayProducts(products);
+
+}
+
+// =======================================
+// ADD TO CART
+// =======================================
+
+function addCart(id){
+
+    const product = allProducts.find(item => item.id === id);
+
+    if(!product) return;
+
+    cart.push(product);
+
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    updateCartCount();
+
+    showToast(product.title + " added to cart!");
+
+}
+
+// =======================================
+// UPDATE CART COUNT
+// =======================================
+
+function updateCartCount(){
+
+    const cartCount = document.getElementById("cartCount");
+
+    if(cartCount){
+
+        cartCount.innerText = cart.length;
+
+    }
+
+}
+
+// =======================================
+// TOAST MESSAGE
+// =======================================
+
+function showToast(message){
+
+    let toast = document.querySelector(".toast");
+
+    if(!toast){
+
+        toast = document.createElement("div");
+
+        toast.className = "toast";
+
+        document.body.appendChild(toast);
+
+    }
+
+    toast.innerText = message;
+
+    toast.classList.add("show");
+
+    setTimeout(()=>{
+
+        toast.classList.remove("show");
+
+    },2500);
+
+}
+
+function displayProducts(products){
+
+    const container = document.getElementById("productContainer");
+
+    container.innerHTML="";
+
+    products.forEach(product=>{
+
+        container.innerHTML+=`
+
+        <div class="product-card fade">
+
+            <img src="${product.image}" alt="${product.title}">
+
+            <h3>${product.title}</h3>
+
+            <p class="price">₹${Math.round(product.price*90)}</p>
+
+            <p class="rating">⭐ ${product.rating.rate}</p>
+
+            <button onclick="addCart(${product.id})">
+                Add To Cart
+            </button>
+
+        </div>
+
+        `;
+
+    });
+
+}
+
+function searchProducts(){
+
+    let text=document.getElementById("searchInput").value.toLowerCase();
+
+    let filtered=allProducts.filter(product=>
+
+        product.title.toLowerCase().includes(text)
+
+    );
+
+    displayProducts(filtered);
+
+}
+
+function filterProducts(){
+
+    let category=document.getElementById("categoryFilter").value;
+
+    if(category==="all"){
+
+        displayProducts(allProducts);
+
+        return;
+
+    }
+
+    let filtered=allProducts.filter(product=>
+
+        product.category===category
+
+    );
+
+    displayProducts(filtered);
 
 }
 // =======================================
@@ -204,5 +365,10 @@ window.addEventListener("scroll", function () {
         header.classList.remove("sticky");
 
     }
+
+});
+window.addEventListener("DOMContentLoaded", () => {
+
+    updateCartCount();
 
 });

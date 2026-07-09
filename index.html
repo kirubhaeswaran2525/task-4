@@ -6,7 +6,12 @@
     <title>ShopEase | Professional E-Commerce</title>
 
     <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 </head>
+
 <body>
 
 <!-- ================= HEADER ================= -->
@@ -18,20 +23,21 @@
     </div>
 
     <nav>
-
         <a href="#">Home</a>
         <a href="#products">Products</a>
         <a href="#todo">Wishlist</a>
         <a href="#about">About</a>
         <a href="#contact">Contact</a>
-
     </nav>
+
+    <div class="cart-icon">
+        <i class="fas fa-shopping-cart"></i>
+        <span id="cartCount">0</span>
+    </div>
 
 </header>
 
-<!-- ================= HERO CAROUSEL ================= -->
-
-<!-- Hero Section -->
+<!-- ================= HERO ================= -->
 
 <section class="hero">
 
@@ -43,8 +49,7 @@
 
             <p>
                 Discover premium quality products at affordable prices.
-                Shop the latest collections with fast delivery,
-                secure payments, and exciting discounts.
+                Shop with secure payments, fast delivery and exciting offers.
             </p>
 
             <button onclick="showMessage()">
@@ -65,36 +70,77 @@
 
 <!-- ================= PRODUCTS ================= -->
 
-<section class="products">
+<section class="products" id="products">
 
-    <h2>Featured Products</h2>
+<h2>Featured Products</h2>
 
-    <div id="loader">
-        Loading Products...
-    </div>
+<!-- Search + Filter -->
 
-    <div class="product-container" id="productContainer">
-    </div>
+<div class="controls">
+
+<input
+type="text"
+id="searchInput"
+placeholder="🔍 Search Product..."
+onkeyup="searchProducts()">
+
+<select id="categoryFilter" onchange="filterProducts()">
+
+<option value="all">All Categories</option>
+<option value="electronics">Electronics</option>
+<option value="jewelery">Jewelery</option>
+<option value="men's clothing">Men</option>
+<option value="women's clothing">Women</option>
+
+</select>
+
+<select id="sortOption" onchange="sortProducts()">
+
+<option value="">Sort By</option>
+
+<option value="low">Price Low → High</option>
+
+<option value="high">Price High → Low</option>
+
+<option value="rating">Highest Rating</option>
+
+<option value="name">Name A-Z</option>
+
+</select>
+
+</div>
+
+<div id="loader">
+
+Loading Products...
+
+</div>
+
+<div class="product-container"
+id="productContainer">
+
+</div>
 
 </section>
-<!-- ================= SHOPPING LIST ================= -->
+
+<!-- ================= WISHLIST ================= -->
 
 <section class="todo" id="todo">
 
-    <h2>Shopping Wishlist</h2>
+<h2>Shopping Wishlist</h2>
 
-    <input
-        type="text"
-        id="taskInput"
-        placeholder="Enter Product Name">
+<input
+type="text"
+id="taskInput"
+placeholder="Enter Product Name">
 
-    <button onclick="addTask()">
+<button onclick="addTask()">
 
-        Add Product
+Add Product
 
-    </button>
+</button>
 
-    <ul id="taskList"></ul>
+<ul id="taskList"></ul>
 
 </section>
 
@@ -102,18 +148,15 @@
 
 <section class="about" id="about">
 
-    <h2>About ShopEase</h2>
+<h2>About ShopEase</h2>
 
-    <p>
+<p>
 
-        ShopEase is a modern online shopping platform developed using
-        HTML, CSS and JavaScript.
+ShopEase is a professional E-Commerce website developed using HTML, CSS and JavaScript.
 
-        This project demonstrates responsive web design,
-        API integration, image carousel,
-        form validation and dynamic DOM manipulation.
+It includes Product Search, Category Filter, Sorting, Wishlist, API Integration, Contact Form Validation and Responsive Design.
 
-    </p>
+</p>
 
 </section>
 
@@ -121,31 +164,31 @@
 
 <section class="contact" id="contact">
 
-    <h2>Contact Us</h2>
+<h2>Contact Us</h2>
 
-    <form id="contactForm">
+<form id="contactForm">
 
-        <input
-            type="text"
-            id="name"
-            placeholder="Enter Your Name">
+<input
+type="text"
+id="name"
+placeholder="Enter Your Name">
 
-        <input
-            type="email"
-            id="email"
-            placeholder="Enter Your Email">
+<input
+type="email"
+id="email"
+placeholder="Enter Your Email">
 
-        <textarea
-            id="message"
-            placeholder="Enter Your Message"></textarea>
+<textarea
+id="message"
+placeholder="Enter Your Message"></textarea>
 
-        <button type="submit">
+<button type="submit">
 
-            Send Message
+Send Message
 
-        </button>
+</button>
 
-    </form>
+</form>
 
 </section>
 
@@ -153,15 +196,15 @@
 
 <footer>
 
-    <p>
+<p>
 
-        © 2026 ShopEase |
+© 2026 ShopEase |
 
-        Professional E-Commerce Website |
+Professional E-Commerce Website |
 
-        ApexPlanet Internship Task 3
+ApexPlanet Internship Task 4
 
-    </p>
+</p>
 
 </footer>
 

@@ -601,3 +601,157 @@ button,
 nav a{
     transition:.35s ease;
 }
+/* ==========================================
+   TASK 4 - SEARCH, FILTER & CART
+========================================== */
+
+.controls{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    gap:20px;
+    flex-wrap:wrap;
+    margin:35px 0;
+}
+
+.controls input{
+    width:320px;
+    padding:14px 18px;
+    border:2px solid #0d6efd;
+    border-radius:30px;
+    font-size:16px;
+    outline:none;
+    transition:.3s;
+}
+
+.controls input:focus{
+    box-shadow:0 0 15px rgba(13,110,253,.25);
+}
+
+.controls select{
+    padding:14px 18px;
+    border:2px solid #0d6efd;
+    border-radius:30px;
+    font-size:15px;
+    cursor:pointer;
+    background:#fff;
+}
+
+/* ================= CART ================= */
+
+.cart-icon{
+    position:relative;
+    color:#fff;
+    font-size:28px;
+    cursor:pointer;
+}
+
+#cartCount{
+    position:absolute;
+    top:-10px;
+    right:-10px;
+    width:22px;
+    height:22px;
+    border-radius:50%;
+    background:#ff3b30;
+    color:#fff;
+    font-size:12px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:bold;
+}
+
+/* ================= PRODUCT CARD ================= */
+
+.product-card{
+    position:relative;
+}
+
+.product-card::before{
+    content:"New";
+    position:absolute;
+    top:10px;
+    left:10px;
+    background:#ff9800;
+    color:#fff;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.product-card .rating{
+    color:#f7b500;
+    font-size:18px;
+    margin-bottom:10px;
+}
+
+.product-card button{
+    margin-top:10px;
+}
+
+.product-card:hover{
+    transform:translateY(-12px) scale(1.03);
+}
+
+/* ================= TOAST ================= */
+
+.toast{
+    position:fixed;
+    bottom:30px;
+    right:30px;
+    background:#198754;
+    color:#fff;
+    padding:15px 25px;
+    border-radius:10px;
+    font-size:16px;
+    opacity:0;
+    visibility:hidden;
+    transition:.4s;
+    z-index:9999;
+}
+
+.toast.show{
+    opacity:1;
+    visibility:visible;
+}
+
+/* ================= FILTER ANIMATION ================= */
+
+.fade{
+    animation:fade .5s ease;
+}
+
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:768px){
+
+.controls{
+    flex-direction:column;
+}
+
+.controls input{
+    width:100%;
+}
+
+.controls select{
+    width:100%;
+}
+
+.cart-icon{
+    margin-top:15px;
+}
+
+}
